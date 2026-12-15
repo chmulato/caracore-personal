@@ -41,3 +41,9 @@
 
 - Branch de trabalho: `master`. Fluxo: editar a própria cerca, validar, `git add <caminho explícito>`, commit descritivo e `git push` para o remoto correspondente.
 - Push é passo explícito e autorizado por pedido; tags e releases ficam fora do fluxo comum.
+
+## 8. Governança agnóstica de ferramenta (anti-lock-in)
+
+- **Fonte única deste repositório:** `AGENTS.md` e `GUARDRAILS.md` na raiz. Todas as regras operacionais, editoriais, do pipeline de publicação e de validação vivem neles.
+- É proibido criar ou manter regras em pastas ocultas ou proprietárias de ferramentas/IDEs (`.agents/`, `.cursor/`, `.qoder/`, `.cline/`, `.github/copilot-instructions.md` ou similares). Conteúdo encontrado nesses locais mescla-se na raiz e o arquivo duplicado é removido, com registro datado no changelog de memória do repo.
+- Segredos e identificadores sensíveis (tokens de API, URN de perfil, chaves) nunca entram em documentação versionada, commits, logs ou chat — apenas em Secrets do provedor de CI.

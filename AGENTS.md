@@ -3,9 +3,9 @@
 > **Destinado a:** Todas as IAs, assistentes de código e agentes autônomos (Antigravity, Cursor, Copilot, Claude Code, Gemini).  
 > **Repositório:** `caracore-personal`  
 > **Domínio Oficial:** `https://personal.caracore.com.br/`  
-> **Data de Atualização:** 19/11/2026
-> **Total de Artigos:** 277 publicações (março de 2024 a março de 2029)
-> **Status de Produção:** Ativo em `https://personal.caracore.com.br/`; correções de destaques, filtros e RSS implantadas em 19/11/2026. O alinhamento do JSON-LD ao guia SEO mestre está validado localmente, mas ainda não publicado.
+> **Data de Atualização:** 15/12/2026
+> **Total de Artigos:** 278 artigos canônicos no feed (282 HTML em `docs/articles/`: 278 canônicos + 4 páginas de redirecionamento noindex de 2027, listadas em `SKIP_NAMES` de `update_feed.py`). Acervo de março de 2024 a março de 2029.
+> **Status de Produção:** Ativo em `https://personal.caracore.com.br/`. SEO com JSON-LD alinhado ao guia mestre, publicado em 19/11/2026 (commit `3a847a3`); medido em 15/12/2026: feed com 278 itens e sitemap com 285 URLs. Este documento e `GUARDRAILS.md` (raiz) são a **fonte única** de governança — ver §8.
 
 ---
 
@@ -30,7 +30,7 @@ caracore-personal/
 │   ├── robots.txt            # Permite rastreamento e anuncia o sitemap canônico
 │   ├── CNAME                 # personal.caracore.com.br
 │   ├── articles/
-│   │   ├── YYYY_MM_DD_slug.html  # Todos os artigos publicados (277 publicações)
+│   │   ├── YYYY_MM_DD_slug.html  # Artigos publicados (278 canônicos + 4 redirecionamentos noindex)
 │   │   └── assets/
 │   │       ├── css/          # main.css (revista digital responsiva), article.css, highlight.css
 │   │       ├── js/           # main.js (clonagem editorial, fallback de imagens, filtros), article.js, analytics.js
@@ -46,9 +46,12 @@ caracore-personal/
 ├── .github/
 │   └── workflows/
 │       ├── publish-linkedin.yml # Workflow de testes e publicação no LinkedIn via GitHub Actions
-│       └── pages-build-deployment.yml # Deploy automático no GitHub Pages
-└── AGENTS.md                 # Este documento de memória e regras para IAs
+│       └── site-health.yml      # Validação de saúde do site (testes, feed, sitemap, metadados) em push/PR, dispatch e cron semanal (0 6 * * 1)
+├── GUARDRAILS.md              # Contrato compartilhado anti-lock-in e de segurança — leia com este documento
+└── AGENTS.md                  # Este documento — fonte única de memória e regras para IAs
 ```
+
+O deploy do GitHub Pages é feito pelo workflow automático **"pages build and deployment"** do GitHub, que **não tem arquivo no repositório** — os únicos arquivos de workflow reais são os dois acima (a alegação anterior a um `pages-build-deployment.yml` no repo estava errada; corrigida em 15/12/2026). Não existem pastas `.agents/`, `.cursor/`, `.qoder/`, `.cline/` nem `copilot-instructions.md`: a governança vive só na raiz (AGENTS.md + GUARDRAILS.md), por §8 e GUARDRAILS.md §8.
 
 ---
 
@@ -99,6 +102,11 @@ Todo artigo técnico ou ensaio deve conter, antes da assinatura do autor, um qua
 </div>
 ```
 
+Regras do glossário (unificadas da memória editorial em 15/12/2026):
+* Termos em **ordem alfabética estrita (A-Z)**. Divergência declarada: artigos de out–dez/2026 (ex.: 16/12) usam ordem conceitual, não alfabética; até decisão do dono, artigos novos seguem A-Z.
+* Leis e metodologias fundamentais da computação citadas no glossário (Amdahl, Conway, Gunther/USL, Brewer/CAP, Fowler/Strangler Fig etc.) trazem obrigatoriamente contexto histórico com autoria e data exata de criação.
+* O `.chalkboard` também serve para tabelas ASCII, checklists de maturidade técnica e diagramas.
+
 ### Passo 4: Assinatura e Navegação no Rodapé
 ```html
 <hr style="margin: 2.5rem 0 1.5rem 0;">
@@ -111,9 +119,13 @@ Todo artigo técnico ou ensaio deve conter, antes da assinatura do autor, um qua
 </div>
 ```
 E no `<footer class="site-footer">`:
-* Link para a página inicial do blog e o copyright.
+* Link para a página inicial do blog e o copyright. O ano do copyright corresponde ao ano de publicação do arquivo (ex.: `2026` ou `2027`).
 * A ida e a volta entre episódios, e o índice da série, ficam **uma vez** no corpo, depois da nota. Não repetir essa navegação no rodapé.
 * Séries anteriores podem conservar o rodapé antigo. Não reabrir esses HTML só para mover links.
+
+**Variantes de assinatura** (as duas formas coexistem no acervo; unificado em 15/12/2026):
+* **Padrão para artigos novos:** `author-signature` no formato acima — é o que os artigos mais recentes usam (10/12 «Depois do debate» e 16/12 «A armadilha do placar»).
+* **Cartão temático `post-footer`** com avatar `assets/img/foto_chri.jpg` e classe `author-avatar`, por série: assinatura técnica («Christian Mulato — Arquiteto de Software e Engenheiro de Sistemas»), assinatura crítica/geopolítica («Cidadão Global», ex.: «O Efeito Borboleta do Dinheiro») e assinatura de auditoria («Christian Mulato Autodidata», ex.: «Auditor de Sistemas»). Usando o cartão `post-footer`, não adicionar um segundo bloco `author-signature`.
 
 ### Passo 5: Atualização dos Índices, Testes e Regeneração do Feed
 1. **`docs/index.html`:** Adicionar o card na respectiva seção mensal de `#arquivo`, respeitando a **ordem cronológica decrescente**. As seções de Destaques e Últimos Artigos são alimentadas dinamicamente pelo JavaScript a partir do acervo (filtrando apenas artigos com data menor ou igual a hoje).
@@ -138,7 +150,7 @@ A página inicial (`docs/index.html`) foi reprojetada com estética de revista d
    * **Últimos Artigos (`#ultimos-artigos` / `#latestGrid`):** Grade responsiva com 6 artigos recentes.
    * **Séries (`#series`):** Mosaico visual com as seis principais séries editoriais, fornecendo links diretos que filtram a categoria e rolam a tela suavemente para o acervo.
    * **Leituras Essenciais (`#mais-lidos` / `#popularGrid`):** Curadoria editorial fixa representativa de séries fundamentais (*Horizonte do Essencial*, *Do RPA ao Silício*, *Além do Hype*), rotulada com precisão sem inventar métricas falsas de cliques.
-   * **Arquivo Geral (`#arquivo`):** Catálogo cronológico completo com todos os 277 artigos, filtro dinâmico por categoria/série e busca textual.
+   * **Arquivo Geral (`#arquivo`):** Catálogo cronológico completo com todo o acervo (281 cards medidos em 15/12/2026; o número muda a cada artigo novo), filtro dinâmico por categoria/série e busca textual.
 
 2. **Regra Temporal Obrigatória (Data Limite de Destaques e Últimos):**
    * Os **Destaques** e **Últimos Artigos** selecionam **estritamente artigos com data no nome do arquivo menor ou igual à data de hoje no fuso `America/Sao_Paulo`** (`YYYY-MM-DD <= today`).
@@ -147,7 +159,7 @@ A página inicial (`docs/index.html`) foi reprojetada com estética de revista d
 3. **Estratégia de Performance e Resiliência de Imagens:**
    * **Imagens WebP Primárias:** A home carrega versões WebP de 960px com `loading="lazy"` e `decoding="async"`. O primeiro card de destaque e o logotipo usam `loading="eager"` e `fetchpriority="high"`.
    * **Fallback Progressivo:** Caso o navegador ou rede falhe ao carregar o WebP, o evento `error` tenta automaticamente o PNG original (`.src.replace(/\.webp$/, '.png')`). Se o PNG também falhar, a imagem é removida com segurança e o card aplica a classe `.article-card--no-cover`. Todos os clones gerados herdam essa resiliência.
-   * **Renderização Eficiente do Arquivo:** O CSS aplica `content-visibility: auto` e `contain-intrinsic-block-size: auto 2000px` nas seções mensais de `#arquivo`, garantindo que 271 cards não bloqueiem a thread principal do navegador.
+   * **Renderização Eficiente do Arquivo:** O CSS aplica `content-visibility: auto` e `contain-intrinsic-block-size: auto 2000px` nas seções mensais de `#arquivo`, garantindo que os cards do acervo não bloqueiem a thread principal do navegador.
 
 4. **Resolução da Capa dos Cards — artigo antes da data (regra obrigatória):**
    * Os cards da home não trazem `<img>` no HTML: `docs/articles/assets/js/main.js` cria a capa derivando o nome do arquivo do artigo. A ordem de resolução é **`coverByArticle[slug]` → `coverFallbacks[data]` → `<data>_IMAGE_001`**.
@@ -192,6 +204,41 @@ Regras:
 | **Jun-Ago/2026** | **Horizonte do Essencial** | Hardware local, sustentabilidade de código e limites de escala. |
 | **Abr-Jul/2026** | **Protocolo de Lucerna** | Segurança corporativa em legados e conformidade técnica. |
 
+### Slugs das séries (filtro `index.html` e nomes de ficheiro)
+
+| Série | Índice / chamada | Slug filtro (`index.html`) | Slug ficheiros |
+|-------|------------------|----------------------------|----------------|
+| Brasil, SDK e Soberania | `2026_02_15_serie_brasil_sdk_soberania_index.html` | `serie-brasil-sdk` | `serie_brasil_sdk_soberania_epNN` |
+| Depois do debate | `2026_10_06_serie_depois_do_debate_carreira_index.html` | `serie-debate-carreira` | `serie_depois_do_debate_carreira_*` |
+| O Efeito Borboleta do Dinheiro | `2026_10_10_serie_o_efeito_borboleta_do_dinheiro_chamada.html` | `serie-efeito-borboleta` | `o_efeito_borboleta_do_dinheiro_parte_*` |
+| A Ilusão Informatizada | `2026_09_30_serie_ilusao_informatizada_index.html` | `serie-ilusao-informatizada` | `serie_ilusao_informatizada_epNN` / epílogo |
+| O Mito da Eficiência | `2026_12_15_serie_mito_eficiencia_ia_silicio_index.html` | `serie-mito-eficiencia` | `serie_mito_eficiencia_ia_silicio_epNN` |
+| Protocolo de Lucerna | `2026_04_20_serie_protocolo_lucerna_index.html` | `serie-lucerna` | `protocolo_lucerna_epNN` |
+| Recolocação Java | `2026_08_10_serie_recolocacao_java_teste_pratico_index.html` | `serie-recolocacao-java` | `serie_recolocacao_java_teste_pratico_epNN` |
+| Horizonte do Essencial | `2026_06_05_serie_horizonte_essencial_chamada.html` | `serie-horizonte-essencial` | `horizonte_essencial_epNN` |
+| As Redes Invisíveis | `2027_02_12_serie_redes_invisiveis_index.html` | `serie-redes-invisiveis` | `serie_redes_invisiveis_epNN` |
+| O Novo Tabuleiro do Mundo | `2027_05_02_serie_novo_tabuleiro_index.html` | `serie-novo-tabuleiro` | `serie_novo_tabuleiro_epNN` |
+| Além do Hype | `2027_05_05_serie_alem_hype_monolitos_microservicos_index.html` | `serie-alem-hype` | `serie_alem_hype_monolitos_microservicos_epNN` |
+
+O filtro casa via `includes()` em `docs/articles/assets/js/main.js` (`categoryFilter` + `data-category-slug`); série nova exige `<option>` novo no filtro e no cartão do artigo.
+
+### Série O Mito da Eficiência (dez/2026 – jan/2027)
+
+* Título: *O Mito da Eficiência — IA, Silício e a Realidade Além da Nuvem*. 5 artigos (~8 min): hardware/VRAM → legado → bancos vetoriais → Jevons → sidecar/Alice.
+* Cronograma: índice 15/12; ep01 22/12; ep02 29/12/2026; ep03 05/01; ep04 12/01; ep05 19/01/2027.
+* Hero do índice e `og:image`: reutiliza `2026_12_22_IMAGE_001.png` (exceção de índice). PNG por episódio: data do HTML → `YYYY_MM_DD_IMAGE_001.png`.
+* **Não** citar ficheiros internos de prompts na chamada pública da série.
+
+### Artigos avulsos agendados (janeiro/2027)
+
+* **24/01/2027** `2027_01_24_a_mesa_dos_gigantes.html` — conto avulso: *A Mesa dos Gigantes: O Conto dos Não Convidados na Era dos Ativos* (realismo fantástico/sátira sobre abismo geracional, moradia e geopolítica). Hero: `2027_01_24_IMAGE_001.png`. Slugs: `ia mercado carreira`.
+* **30/01/2027** `2027_01_30_a_paciencia_da_semeadura.html` — artigo avulso: *A Paciência da Semeadura: O Tempo Real da Engenharia contra o Imediatismo da IA* (ritmo de maturação de software vs imediatismo). Hero: `2027_01_30_IMAGE_001.png`. Slugs: `desenvolvimento carreira ia`.
+
+### Linha editorial AutoCAD → IA (avulsos)
+
+* 03/07/2025 `2025_07_03_da_prancheta_ao_prompt_o_futuro_da_criacao_de_softwares_com_inteligencia_artificial.html` (origem: prancheta → prompt; arquiteto vs digitador) e 02/06/2026 `2026_06_02_do_autocad_a_inteligencia_artificial_o_programador_esta_se_tornando_um_novo_tipo_de_projetista.html` (aprofundamento: faculdade 1994, nexialismo, commodity de código, 5 competências, cobrança por resultado). O HTML de 02/06 tem nota no topo com link relativo para jul/2025.
+* Temas próximos (não duplicar sem necessidade): `2026_05_08_o_pendulo_da_tecnologia_...` (RAD/CASE, curadoria de soluções) e a série **Depois do debate** (IA e carreira).
+
 ### Série O Efeito Borboleta do Dinheiro (10–18/10/2026)
 
 Integrada e publicada em produção em 12/10/2026. Quatro HTML publicados.
@@ -230,18 +277,19 @@ Integrada e publicada em produção em 12/10/2026. Três HTML publicados.
 
 ---
 
-## 5. Estado Operacional Atual (12/10/2026)
+## 5. Estado Operacional Atual (atualizado em 15/12/2026)
 
-- Aplicação LinkedIn: **Christian Mulato's Blog**.
+- Aplicação LinkedIn: **«Blog Dev»**, registrada em 10/11/2026. Divergência não verificada: registros anteriores (12/10/2026) nomeiam **«Christian Mulato's Blog»**; conferir no portal de desenvolvedores do LinkedIn antes de alterar qualquer um dos nomes.
 - Produtos LinkedIn provisionados: **Share on LinkedIn** e **Sign In with LinkedIn using OpenID Connect**.
-- Escopos autorizados: `openid`, `profile` e `w_member_social`.
-- Secrets de repositório configurados no GitHub: `LINKEDIN_ACCESS_TOKEN` e `PERSON_URN`. Nunca registrar seus valores nesta memória, em commits ou em logs.
+- Escopos autorizados: `openid`, `profile`, `email` e `w_member_social` (este com validade de 60 dias).
+- Secrets de repositório configurados no GitHub: `LINKEDIN_ACCESS_TOKEN` e `PERSON_URN`. Nunca registrar seus valores nesta memória, em commits ou em logs. O URN do app é pairwise por app: o URN de outro app Cara Core não serve aqui e retorna 403 silencioso se trocado.
 - Workflows validados com sucesso no GitHub Actions:
-  * **Publicar artigo no LinkedIn:** Executa a suíte de testes (`test_update_feed` e `test_linkedin_rss_auto`), atualiza feed/sitemap e publica artigos alterados ou previstos para a data editorial do dia.
-  * **Pages Build and Deployment:** Concluído com sucesso no deploy de produção do GitHub Pages.
+  * **Publicar artigo no LinkedIn (`publish-linkedin.yml`):** Executa a suíte de testes (`test_update_feed` e `test_linkedin_rss_auto`), atualiza feed/sitemap e publica artigos alterados ou previstos para a data editorial do dia.
+  * **Saúde do site (`site-health.yml`):** Valida o site em push/PR que tocam `docs/**` ou os scripts, em `workflow_dispatch` e no cron semanal (`0 6 * * 1`).
+  * **Deploy do Pages:** workflow automático do GitHub ("pages build and deployment"), sem arquivo no repositório.
 - Testes automatizados locais:
-  * `python -m unittest test_update_feed test_linkedin_rss_auto -v` (23 testes passando em 14/11/2026).
-- O `LINKEDIN_ACCESS_TOKEN` tem validade limitada (aproximadamente 2 meses). Quando expirar, gerar novo token e substituir somente o Secret no GitHub.
+  * `python -m unittest test_update_feed test_linkedin_rss_auto -v` (22 testes passando, medido em 15/12/2026; o registro anterior de 23 testes em 14/11/2026 está vencido).
+- O `LINKEDIN_ACCESS_TOKEN` tem validade limitada (~2 meses). O token gerado em 10/11/2026 expira **~09/01/2027** — renovar até **05/01/2027** (gerador: https://www.linkedin.com/developers/tools/oauth/token-generator, marcar os escopos). Quando expirar, gerar novo token e substituir somente o Secret no GitHub.
 - O `PERSON_URN` normalmente permanece estável para o mesmo perfil.
 
 ### Publicações verificadas em 14/11/2026
@@ -272,6 +320,7 @@ O workflow `publish-linkedin.yml` (`39bfebb`) está ativo em `master`, com publi
 | 05/12/2026 | `2026_12_05_serie_ilusao_informatizada_epilogo.html` | Agendado |
 | 10/12/2026 | `2026_12_10_serie_depois_do_debate_carreira_conclusao.html` | Agendado |
 | 15/12/2026 | `2026_12_15_serie_mito_eficiencia_ia_silicio_index.html` | Agendado |
+| 16/12/2026 | `2026_12_16_a_armadilha_do_placar.html` | Post **manual** no LinkedIn com o link do artigo no primeiro comentário; o dia 16 está fora dos crons do workflow por decisão do dono — não alterar o cron para incluir este artigo |
 | 22/12/2026 | `2026_12_22_serie_mito_eficiencia_ia_silicio_ep01.html` | Agendado |
 | 29/12/2026 | `2026_12_29_serie_mito_eficiencia_ia_silicio_ep02.html` | Agendado |
 
@@ -302,7 +351,10 @@ O workflow `publish-linkedin.yml` ganhou os crons `30 7 20,26 4 *` e `30 7 6,16 
 4. **Filtro de Segurança:** O script ignora expressamente arquivos dentro de `docs/articles/assets/` (como `README.html`), garantindo que apenas artigos reais na raiz de `docs/articles/` sejam avaliados.
 5. O script aceita Markdown com frontmatter YAML e também os artigos HTML existentes. Para Markdown, a extensão `.md` é convertida para `.html` na URL pública.
 6. O histórico fica em `linkedin_published.json`. Entradas existentes são ignoradas salvo `force=true` ou relançamento registrado para o dia; registros só são gravados após publicação real, não em `DRY_RUN`.
-7. A publicação usa `POST https://api.linkedin.com/rest/posts`, o escopo `w_member_social` e uma chave de idempotência derivada do commit e da URL.
+7. A publicação usa `POST https://api.linkedin.com/rest/posts`, o escopo `w_member_social` e uma chave de idempotência derivada do commit e da URL (`X-RestLi-Idempotency-Key`, header `LinkedIn-Version: 202601`).
+8. **Imagem do card:** o `og:image` do artigo sobe pela Images API do LinkedIn (`initializeUpload` → PUT) e vira `thumbnail` do post; falha de upload não bloqueia a publicação. O log registra o `urn:li:share` do post (`x-restli-id`) para validação externa.
+9. **Regras da API:** sem URL solta no texto do post (o markdown do LinkedIn corrompe `_` — ver `escape_linkedin_text` no script); o token é write-only (GET de posts é bloqueado); tokens e URN só como Secret do repositório — nunca em chat, argv, commits ou arquivos versionados.
+10. **`workflow_dispatch` publica na hora** (não agenda); `dry_run` tem padrão `true` e `force=true` ignora o ledger — só usar com autorização do dono e depois de conferir o histórico em `linkedin_published.json`.
 
 ## 7. Checklist de Verificação para IAs
 
@@ -322,3 +374,88 @@ Antes de finalizar qualquer tarefa no blog, valide os itens:
 - [ ] `python tools/validate_social_metadata.py` passou para todas as URLs do sitemap, sem JSON-LD duplicado, IDs sem nó correspondente ou divergência entre canonical e WebPage.
 - [ ] As regras temporais da home foram respeitadas (apenas artigos `<= hoje` nos destaques e últimos dinâmicos).
 - [ ] Se o artigo novo divide a data com outro e usa imagem própria (`_IMAGE_002+`), há entrada em `coverByArticle` no `main.js` e a capa do card confere com o hero do artigo.
+
+---
+
+## 8. Governança agnóstica de ferramenta (anti-lock-in)
+
+1. **Fonte única:** este `AGENTS.md` e o `GUARDRAILS.md` na raiz concentram todas as regras de governança, editoriais, do pipeline do LinkedIn e de validação. Qualquer IA (Cursor, Copilot, Claude, Gemini, Qoder, Antigravity ou outra) colabora lendo apenas estes dois arquivos da raiz.
+2. **Proibido** criar ou manter regras em pastas ocultas ou proprietárias de ferramentas (`.agents/`, `.cursor/`, `.qoder/`, `.cline/`, `.github/copilot-instructions.md` ou similares). Em 15/12/2026, `.agents/AGENTS.md` e os três `.cursor/rules/*.mdc` foram mesclados neste documento e removidos do repositório.
+3. Se um agente encontrar conteúdo de governança fora da raiz, **mesclar na raiz e remover** o arquivo duplicado; em caso de conflito de conteúdo, reportar ao dono do negócio em vez de reescrever sozinho.
+4. **Git:** proibido `git add .` e `git add -A`; só caminhos explícitos entram no lote. Proibido `git reset --hard`, `git clean`, `--force` e reescrita de história publicada. Push, tags e releases só por pedido explícito do dono (detalhes em `GUARDRAILS.md`).
+5. Higiene de entrega: UTF-8 sem BOM, sem `U+FFFD`, `git diff --check` aprovado e mensagem de commit em ASCII puro.
+
+### Gates de validação obrigatórios antes de finalizar qualquer lote
+
+```powershell
+& "D:\onedrive\dev\.venv\Scripts\python.exe" -m unittest test_update_feed test_linkedin_rss_auto -v
+& "D:\onedrive\dev\.venv\Scripts\python.exe" "D:\onedrive\dev\caracore-personal\tools\validate_social_metadata.py"
+git diff --check
+```
+
+## 9. Regras de publicação, datas e colisões
+
+1. **Intervalo entre publicações:** mínimo de **10 dias** entre artigos da mesma série ou postagens subsequentes, para espaçamento editorial.
+2. **Restrição de início de mês:** proibido publicar artigos nos **primeiros 5 dias de qualquer mês** — período reservado para as redes sociais do autor.
+3. **Página de índice/chamada:** publicada exatamente **10 dias antes do Episódio 1**, contendo a grade descritiva de todos os episódios programados.
+4. **Isolamento de linha do tempo (prevenção de colisões):** séries concorrentes no mesmo mês rodam em dias diferentes da semana. «Além do Hype» ocupa quintas-feiras e «O Novo Tabuleiro do Mundo» quartas-feiras.
+
+## 10. Tom editorial e ênfases no texto
+
+1. **Estilo narrativo:** tom sênior, sóbrio e técnico. Jargões de negócios modernos e siglas corporativas ("cognitivo", "mindset") ficam fora do corpo principal; preferir termos clássicos consagrados do português. Siglas e leis específicas ficam na lousa do glossário.
+2. **Ênfase:** não usar asteriscos de markdown (`**`) em HTML; usar sempre `<strong>`.
+3. **Ironia e mentoria (ajuste de rota 2027):** a acidez irônica e sarcástica contra tecnocracia, "teatro ágil" corporativo e economia especulativa de fumaça só se volta a níveis sistêmicos e estruturais; com novos desenvolvedores em início de carreira a postura é sempre de **mentoria e proteção**.
+4. **Emojis:** proibidos emojis decorativos ou infantilizados em títulos, kichers e corpo dos artigos.
+5. **Assinatura:** conforme as variantes do Passo 4 (padrão `author-signature` nos artigos novos; cartões `post-footer` temáticos por série).
+
+## 11. Ativos e marcação dos artigos (`docs/articles/`)
+
+* **Caminhos (relativos ao `.html` do artigo):** CSS em `assets/css/` (`main.css`, `article.css`, `highlight.css`), JS em `assets/js/` (`main.js`, `article.js`), imagens em `assets/img/`. Folhas e scripts novos nascem nesses diretórios, nunca ao lado do HTML.
+* **Marcação:** `<link rel="stylesheet" href="assets/css/...">` e `<script src="assets/js/...">`; `og:image` absoluto para `personal.caracore.com.br` alinhado ao hero; links internos **relativos**; canonical/og:url **absolutos**.
+* **Imagens complementares e diagramas** (não-hero) usam o container nativo do blog, sem classes ad-hoc nem CSS inline:
+  ```html
+  <div class="image-container">
+      <img src="assets/img/YYYY_MM_DD_IMAGE_NNN.png" alt="[Descrição]" />
+      <p class="image-caption">[Legenda em itálico]</p>
+  </div>
+  ```
+* **Nomenclatura de imagens:** `YYYY_MM_DD_IMAGE_NNN.png` (data = prefixo do HTML; `001` = hero = `og:image`; `002+` complementares). Imagens compartilhadas: `foto_chri.jpg`, `favicon.ico`. Guia completo em `docs/articles/assets/img/README.html`.
+* **Evitar:** CSS/JS/imagens soltos na pasta `articles/`; blocos grandes de `<style>`/`<script>` inline (exceções mínimas, ex.: grelha de episódios no índice de série); referências a ficheiros internos de produção (prompts, rascunhos) em páginas públicas.
+* Rascunhos `.txt` em `docs/articles/` ficam fora do índice, do feed e do sitemap.
+
+## 12. Restrições do feed RSS e syndication (`update_feed.py`)
+
+1. **URLs absolutas e validação estrita:** nada relativo no `feed.xml`; links e recursos locais são validados na geração para evitar links quebrados.
+2. **Enclosure e media:content com tamanho exato:** o feed extrai a `hero-image` do artigo e injeta `<enclosure url="..." length="BYTES" type="MIME" />` e `<media:content ... fileSize="BYTES" />` com os bytes reais do disco e o MIME correto (`image/webp` ou `image/png`).
+3. **Autoria Dublin Core:** namespace `xmlns:dc` e `<dc:creator><![CDATA[Christian Mulato]]></dc:creator>` em todos os itens.
+4. **RFC-822:** `<pubDate>` clássico por post; `<lastBuildDate>` do canal registra a execução real em UTC.
+5. **Geração atômica:** conteúdo em `<![CDATA[ ... ]]>`, XML validado com `xml.etree.ElementTree` antes de substituir `docs/feed.xml`; em erro, o feed anterior permanece intacto.
+6. Os 4 redirecionamentos noindex de 2027 (`2027_04_20_*` a `2027_05_16_*`, Engenharia de Urgência) ficam fora do feed, do sitemap e do validador via `SKIP_NAMES`.
+
+## 13. Diretrizes por série
+
+### Auditor de Sistemas (pós-graduação 2028)
+
+1. O post principal desconstrói o incidente com analogias do cotidiano e do mundo físico, sem jargão jurídico ou latim tributário.
+2. O material de apoio (2 dias depois) traduz e aprofunda os termos jurídicos reais (*preços de transferência*, acórdãos do CARF, cadeia de custódia forense), como ponte entre a engenharia e a lei.
+3. Norte da série: mostrar que as evidências geradas por sistemas de software são o motor das defesas fiscais e contratuais.
+4. Dicionário `.chalkboard` obrigatório nos episódios principais e nos materiais de apoio.
+5. Os materiais de apoio trazem dois exercícios práticos para resolver com a IA do navegador.
+
+### Do RPA ao Silício (a grande transformação)
+
+1. Ficção com fundo de verdade: limitações de hardware (TSMC, ASML, Snapdragon) e amarras de infraestrutura nacional (SAP, SPED) vividas pela lente dramática de personagens (Ana, arquiteta de sistemas; Rafael, analista tributário).
+2. Micro-cenas e metáforas no lugar de listas e manuais: o leitor deve sentir o "Thermal Throttling", a restrição do "Walled Garden" e o impacto da "Diretriz 79".
+3. Dicionário `.chalkboard` obrigatório no final, com jargões, estrangeirismos e gírias corporativas decodificados (Xinchuang, Edge AI, Splinternet).
+
+## 14. Evitando câmaras de eco (diretrizes de evolução editorial)
+
+1. **Não regurgitar hypes:** cada post decodifica o backend (incentivos econômicos, física do hardware, infraestrutura de poder) em vez de repetir senso comum.
+2. **Frameworks são interfaces:** os conceitos do blog («A Ilusão da Interface», «Coronelismo Digital», «Programador Auditor») são lentes temporárias, não verdades absolutas; os textos se autoquestionam e expõem limites.
+3. **Contraste sem superioridade:** ao justapor visões (Adulto vs Jovem, Analógico vs Digital), nenhum lado é pintado como certo; o valor está na tensão e no diálogo.
+4. **Teste do chão de fábrica:** todo texto filosófico mantém âncora no mundo físico da engenharia — o código compila, as métricas são reais e os boletos da infraestrutura fazem sentido econômico.
+5. **Maturidade crítica vs niilismo:** a acidez com lobbies e mercados especulativos serve ao estudo, à mentoria e à soberania pessoal e técnica; o blog é laboratório de perguntas, não de desesperança.
+6. **Respeito ao legado:** textos novos dialogam com o acervo, conectando-se às séries anteriores.
+7. **Assinatura da gravidade:** o tom pesado das séries valida o estado de sítio constante do profissional de TI real (incidentes, dívida técnica, auditorias).
+8. **Filtro da densidade:** jargões reais (Transfer Pricing, Xinchuang, eBPF) funcionam como filtro intencional; o blog não nivel por baixo para ganho de audiência.
+9. **Longo prazo:** a comunidade de pares se constrói em 3 a 10 anos; rejeitam-se engajamento vazio e polemismo barato.
