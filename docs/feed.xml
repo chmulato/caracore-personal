@@ -5,7 +5,7 @@
     <link>https://personal.caracore.com.br/</link>
     <description><![CDATA[Artigos técnicos sobre desenvolvimento Java, arquitetura de software e tecnologia.]]></description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 11:58:34 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:45:03 +0000</lastBuildDate>
     <atom:link href="https://personal.caracore.com.br/feed.xml" rel="self" type="application/rss+xml" />
     <generator>Cara Core RSS generator</generator>
 
@@ -8815,6 +8815,83 @@ Mês 3 (Completo):   $6.500 [█████████████████
 
                     <hr>
                     <p><em><strong>Nota:</strong> Primeiro artigo da série O Mito da Eficiência; continuidade com o artigo 2 em 29/12/2026.</em></p>]]></content:encoded>
+    </item>
+
+    <item>
+      <title><![CDATA[A armadilha do placar: o 6×1, o 5×2 e o 7×1 que a gente repete todo dia]]></title>
+      <link>https://personal.caracore.com.br/articles/2026_12_16_a_armadilha_do_placar.html</link>
+      <dc:creator><![CDATA[Christian Mulato]]></dc:creator>
+      <description><![CDATA[Ensaio sobre a pauta da escala 6×1 e 5×2: como dois números viraram briga de boteco, o que cada lado carrega de história e por que defender o 6×1 é vestir o 7×1 de 2014 todo dia.]]></description>
+      <enclosure url="https://personal.caracore.com.br/articles/assets/img/2026_12_16_IMAGE_001.webp" length="34156" type="image/webp" />
+      <media:content url="https://personal.caracore.com.br/articles/assets/img/2026_12_16_IMAGE_001.webp" medium="image" type="image/webp" fileSize="34156" />
+      <guid isPermaLink="true">https://personal.caracore.com.br/articles/2026_12_16_a_armadilha_do_placar.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<figure class="hero-image-frame">
+                        <img src="https://personal.caracore.com.br/articles/assets/img/2026_12_16_IMAGE_001.webp" alt="A armadilha do placar" class="hero-image" />
+                        <figcaption class="hero-image-caption">Ilustração de capa: boteco à noite com a tela mostrando o placar 7:1 — a goleada de 2014 que virou metáfora de como um povo inteiro aprendeu a aplaudir a própria exaustão.</figcaption>
+                    </figure>
+
+                    <p>Existe um debate correndo o país afora brigando por dois números: 6×1 contra 5×2. Parece conversa de boteco sobre qual time é melhor. E é exatamente isso que ele virou. O problema é que essa semelhança não é acaso: é a armadilha.</p>
+
+                    <h3>A armadilha do placar</h3>
+                    <p>Pegaram um assunto sério — quantas horas da sua vida você entrega para outra pessoa — e transformaram em apelido com formato de placar de futebol. Placar é ótimo: tem lado para torcer, cabe em camiseta e, principalmente, não exige pensar.</p>
+                    <p>Discutir «quanto descanso você merece» é duro, porque é sobre a sua vida. Discutir «6×1 contra 5×2» é fácil, porque é sobre número. Um transforma você em pessoa; o outro, em torcedor.</p>
+                    <p>E tem o detalhe sujo da armadilha: ela funciona melhor com a gente cansada. Quem acorda às cinco, volta às sete e tem energia só para gritar acaba brigando pelo número em vez de brigar pelo que está atrás do número.</p>
+                    <p>Quem transforma tema em clássico faz o tema sumir. Ninguém discute placar. Todo mundo discute o seu time.</p>
+
+                    <h3>O 6×1 e a herança das Américas</h3>
+                    <p>O 6×1 não é só a escala brasileira. É o jeito do continente americano inteiro, da América do Norte à América do Sul: um continente forjado na cultura escravocrata, em que o descanso sempre olhou para o descanso com desconfiança.</p>
+                    <p>Nessa herança, a vadiagem é o pecado original. Quem descansa parece quem está fugindo do serviço; a folga parece favor do patrão; quem se mata de trabalhar parece quem está servindo algo melhor.</p>
+                    <p>O 6×1 é a versão com crachá da senzala moderna: seis dias de exaustão e um domingo para lavar roupa, pagar conta, resolver pendência e tentar recuperar o fôlego.</p>
+                    <p>O pior não é a escala em si. É que ela virou natural. Quem descansa se sente culpado, quem sofre é elogiado, e o domingo que passa sem que a pessoa tenha feito nada vira fim de semana perdido.</p>
+                    <p>Isso não é sobre número de dias. É sobre um continente inteiro ter aprendido a pedir desculpa por precisar de descanso.</p>
+
+                    <h3>O 5×2 e a realidade da Europa</h3>
+                    <p>O 5×2 representa o padrão europeu. E aqui vem a parte que a conversa de boteco apaga: a Europa não adotou isso por bondade natural.</p>
+                    <p>Na época de Roma, escravizava o próprio vizinho branco com total naturalidade. Nascia-se escravo, morria-se escravo. Escravar vizinho era tão aceito quanto cobrar imposto sobre o comércio.</p>
+                    <p>A virada de chave europeia não veio por ternura com o trabalhador. Veio na marra, depois de duas Guerras Mundiais que destruíram o continente: cidades no chão, geração perdida, país falido.</p>
+                    <p>Diante dos escombros, a Europa entendeu duas coisas simples e pesadas: gente exausta não constrói riqueza, e eficiência vale mais que horas de sofrimento.</p>
+                    <p>Trabalhador descansado produz mais, quebra menos, compra mais e vive mais. O descanso deixou de ser favor e virou regra. Não por amor ao trabalhador — por interesse próprio. E, no fim, o interesse salvou mais vidas do que a caridade teria salvo.</p>
+
+                    <h3>O 7×1 da Alemanha</h3>
+                    <p>E aí chega 2014. A semifinal, em casa, diante da nossa própria torcida: 7×1.</p>
+                    <p>O que aconteceu em campo é o resumo do que acontece no boteco. Achamos que raça e improviso venceriam método, treino e descanso planejado. A Alemanha jogou como quem trata o descanso como parte da preparação. Nós jogamos como quem acha que dormir é fraqueza.</p>
+                    <p>E a Alemanha ganhou. Não porque nos amasse menos, mas porque nos levou mais a sério — incluindo o nosso cansaço.</p>
+                    <p>Defender o 6×1 hoje é vestir a camisa da goleada de 2014 todos os dias. Enquanto a Alemanha e a Europa jogam no 5×2 — e testam o 4×3 — com gente descansada, nós aplaudimos a própria exaustão no boteco e chamamos isso de cultura.</p>
+                    <p>A Europa treina, descansa, administra o tempo e volta para a revanche. Nós discutimos se o domingo deve ser de um dia ou de dois, como se o problema fosse o número e não o ritmo.</p>
+
+                    <h3>O placar que importa</h3>
+                    <p>Então vamos encerrar o clássico dos números. O debate não é sobre seis ou cinco. É sobre que placar você vai carregar para a sua vida.</p>
+                    <p>Folga não é favor. Não é prêmio, não é privilégio, não é presente de patrão. É parte do acordo: você entrega o seu trabalho, e a vida te devolve o seu fôlego.</p>
+                    <p>E cada vez que um assunto sério vira apelido engraçado para brigar no boteco, quem ganha é quem lucra com você cansado.</p>
+                    <p>O 7×1 nos ensinou que o placar não mente. A pergunta é se vamos continuar repetindo a mesma derrota toda semana de trabalho, fingindo que o prejuízo é do outro.</p>
+
+                    <h2>Dicionário de Termos Técnicos e Negócios (para leigos)</h2>
+                    <p>Conceitos fundamentais e jargões abordados no artigo explicados de forma simples e direta:</p>
+                    <div class="chalkboard">
+                        <dl>
+                            <dt><strong>Escala 6×1</strong></dt>
+                            <dd>Seis dias de trabalho para um dia de folga. É a escala em debate no país e o formato que, neste texto, representa a herança americana de tratar descanso como favor.</dd>
+
+                            <dt><strong>Escala 5×2</strong></dt>
+                            <dd>Cinco dias de trabalho para dois de folga. É o padrão consolidado na Europa, onde o descanso virou regra — e não gentileza do patrão.</dd>
+
+                            <dt><strong>O 7×1 de 2014</strong></dt>
+                            <dd>O placar da semifinal da Copa do Mundo de 2014, jogada em casa: Alemanha 7, Brasil 1. Aqui, a metáfora de quem aposta em raça e improviso contra método, treino e descanso planejado.</dd>
+
+                            <dt><strong>Armadilha do placar</strong></dt>
+                            <dd>Quando um assunto sério é trocado por apelido com formato de placar. É fácil de gritar, divide em torcidas e esconde o que realmente está em discussão: o seu tempo e o seu descanso.</dd>
+                        </dl>
+                    </div>
+
+                    <hr>
+                    <p><em><strong>Nota:</strong> Ensaio de opinião em tom de conversa de boteco; as pinceladas históricas são retóricas, não uma aula de história.</em></p>
+
+                    <div class="author-signature">
+                        <p><strong>Christian Mulato</strong><br>
+                        Engenheiro Construtor</p>
+                        <p>&copy; 2026 Christian Mulato. Todos os direitos reservados.</p>
+                    </div>]]></content:encoded>
     </item>
 
     <item>
