@@ -320,7 +320,7 @@ O workflow `publish-linkedin.yml` (`39bfebb`) está ativo em `master`, com publi
 | 05/12/2026 | `2026_12_05_serie_ilusao_informatizada_epilogo.html` | Agendado |
 | 10/12/2026 | `2026_12_10_serie_depois_do_debate_carreira_conclusao.html` | Agendado |
 | 15/12/2026 | `2026_12_15_serie_mito_eficiencia_ia_silicio_index.html` | Agendado |
-| 16/12/2026 | `2026_12_16_a_armadilha_do_placar.html` | Post **manual** no LinkedIn com o link do artigo no primeiro comentário; o dia 16 está fora dos crons do workflow por decisão do dono — não alterar o cron para incluir este artigo |
+| 16/12/2026 | `2026_12_16_a_armadilha_do_placar.html` | Post **manual** no LinkedIn em 16/12/2026 às 22h34 BRT (17/12 01h34 UTC), copy em `linkedin_2026_12_16_a_armadilha_do_placar.md` e link do artigo no primeiro comentário; o dia 16 continua fora dos crons do workflow por decisão do dono — não alterar o cron para incluir este artigo. Enquanto este arquivo não entrar em `linkedin_published.json`, qualquer push que o toque dispara publicação automática com o texto gerado pelo script |
 | 22/12/2026 | `2026_12_22_serie_mito_eficiencia_ia_silicio_ep01.html` | Agendado |
 | 29/12/2026 | `2026_12_29_serie_mito_eficiencia_ia_silicio_ep02.html` | Agendado |
 
