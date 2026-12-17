@@ -4,7 +4,7 @@
 > **Repositório:** `caracore-personal`  
 > **Domínio Oficial:** `https://personal.caracore.com.br/`  
 > **Data de Atualização:** 15/12/2026
-> **Total de Artigos:** 278 artigos canônicos no feed (282 HTML em `docs/articles/`: 278 canônicos + 4 páginas de redirecionamento noindex de 2027, listadas em `SKIP_NAMES` de `update_feed.py`). Acervo de março de 2024 a março de 2029.
+> **Total de Artigos:** 278 artigos canônicos no feed (283 HTML em `docs/articles/`: 278 canônicos + 5 páginas de redirecionamento noindex — as 4 de 2027 e a de `2026_12_16_a_armadilha_do_placar.html`, trocada de data para 17/12 em 17/12/2026 —, listadas em `SKIP_NAMES` de `update_feed.py` e `update_sitemap.py`). Acervo de março de 2024 a março de 2029.
 > **Status de Produção:** Ativo em `https://personal.caracore.com.br/`. SEO com JSON-LD alinhado ao guia mestre, publicado em 19/11/2026 (commit `3a847a3`); medido em 15/12/2026: feed com 278 itens e sitemap com 285 URLs. Este documento e `GUARDRAILS.md` (raiz) são a **fonte única** de governança — ver §8.
 
 ---
@@ -103,7 +103,7 @@ Todo artigo técnico ou ensaio deve conter, antes da assinatura do autor, um qua
 ```
 
 Regras do glossário (unificadas da memória editorial em 15/12/2026):
-* Termos em **ordem alfabética estrita (A-Z)**. Divergência declarada: artigos de out–dez/2026 (ex.: 16/12) usam ordem conceitual, não alfabética; até decisão do dono, artigos novos seguem A-Z.
+* Termos em **ordem alfabética estrita (A-Z)**. Divergência declarada: artigos de out–dez/2026 (ex.: 17/12) usam ordem conceitual, não alfabética; até decisão do dono, artigos novos seguem A-Z.
 * Leis e metodologias fundamentais da computação citadas no glossário (Amdahl, Conway, Gunther/USL, Brewer/CAP, Fowler/Strangler Fig etc.) trazem obrigatoriamente contexto histórico com autoria e data exata de criação.
 * O `.chalkboard` também serve para tabelas ASCII, checklists de maturidade técnica e diagramas.
 
@@ -124,7 +124,7 @@ E no `<footer class="site-footer">`:
 * Séries anteriores podem conservar o rodapé antigo. Não reabrir esses HTML só para mover links.
 
 **Variantes de assinatura** (as duas formas coexistem no acervo; unificado em 15/12/2026):
-* **Padrão para artigos novos:** `author-signature` no formato acima — é o que os artigos mais recentes usam (10/12 «Depois do debate» e 16/12 «A armadilha do placar»).
+* **Padrão para artigos novos:** `author-signature` no formato acima — é o que os artigos mais recentes usam (10/12 «Depois do debate» e 17/12 «A armadilha do placar»).
 * **Cartão temático `post-footer`** com avatar `assets/img/foto_chri.jpg` e classe `author-avatar`, por série: assinatura técnica («Christian Mulato — Arquiteto de Software e Engenheiro de Sistemas»), assinatura crítica/geopolítica («Cidadão Global», ex.: «O Efeito Borboleta do Dinheiro») e assinatura de auditoria («Christian Mulato Autodidata», ex.: «Auditor de Sistemas»). Usando o cartão `post-footer`, não adicionar um segundo bloco `author-signature`.
 
 ### Passo 5: Atualização dos Índices, Testes e Regeneração do Feed
@@ -320,7 +320,7 @@ O workflow `publish-linkedin.yml` (`39bfebb`) está ativo em `master`, com publi
 | 05/12/2026 | `2026_12_05_serie_ilusao_informatizada_epilogo.html` | Agendado |
 | 10/12/2026 | `2026_12_10_serie_depois_do_debate_carreira_conclusao.html` | Agendado |
 | 15/12/2026 | `2026_12_15_serie_mito_eficiencia_ia_silicio_index.html` | Agendado |
-| 16/12/2026 | `2026_12_16_a_armadilha_do_placar.html` | Post **manual** no LinkedIn **anunciado** para 16/12/2026 às 22h34 BRT e **ainda sem prova pública** neste registro: o perfil público lido às 22h41 (HTTP 200, 740.782 B) e relido às 22h46 dá **0** ocorrências de "armadilha", "placar" ou `2026_12_16` e nenhum `datePublished` de 16 ou 17/12, ficando o post mais recente visível em `activity-7538632543059824641` (15/12 15:54:19Z). A copy em `linkedin_2026_12_16_a_armadilha_do_placar.md` segue **sem uso registrado**, já que o post não apareceu; o link do artigo vai no primeiro comentário. Ressalva de instrumento, declarada: a visão de visitante é servida por cache do LinkedIn e pode refletir um post novo com atraso de minutos a mais de uma hora, então "0 ocorrências" prova que não está visível, não que não existe — a prova definitiva é o perfil logado do dono. O dia 16 continua fora dos crons do workflow por decisão do dono — não alterar o cron para incluir este artigo. Enquanto este arquivo não entrar em `linkedin_published.json`, qualquer push que o toque dispara publicação automática com o texto gerado pelo script |
+| 17/12/2026 | `2026_12_17_a_armadilha_do_placar.html` | Artigo **renomeado e re-datado de 16/12 para 17/12/2026** (capas `_IMAGE_001` incluídas); a URL velha `2026_12_16_a_armadilha_do_placar.html` ficou como página de redirecionamento noindex, em `SKIP_NAMES`. Post **manual** no LinkedIn **anunciado** para 16/12/2026 às 22h34 BRT **não se confirmou**: o perfil público lido às 22h41 (HTTP 200, 740.782 B) e relido às 22h46 (registro datado de 16/12) deu **0** ocorrências de "armadilha", "placar" ou `2026_12_16`, ficando o post mais recente visível em `activity-7538632543059824641` (15/12 15:54:19Z). Ressalva de instrumento do registro original: a visão de visitante é servida por cache do LinkedIn e "0 ocorrências" prova que não está visível, não que não existe — a prova definitiva é o perfil logado do dono. A copy em `linkedin_2026_12_17_a_armadilha_do_placar.md` foi **reescrita em 17/12** no novo tom editorial do artigo (corpo de 2.372/3.000 caracteres; link no primeiro comentário) e segue **sem uso registrado**. O dia 17 está fora dos crons do workflow (12: 5, 10, 15, 22, 29) — não alterar o cron para incluir este artigo. **Alerta de publicação, fato novo do re-datamento:** com data ≤ hoje, o filtro `push_articles` (`linkedin_rss_auto.py:183`) deixa de excluir o artigo e qualquer push que toque `docs/articles/**` dispara publicação automática com o texto gerado pelo script enquanto o caminho não entrar em `linkedin_published.json`; push que pretenda preservar o post manual vai com `[skip ci]` na mensagem do commit (mecanismo da própria esteira em `3016691`) |
 | 22/12/2026 | `2026_12_22_serie_mito_eficiencia_ia_silicio_ep01.html` | Agendado |
 | 29/12/2026 | `2026_12_29_serie_mito_eficiencia_ia_silicio_ep02.html` | Agendado |
 

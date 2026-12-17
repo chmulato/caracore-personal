@@ -14,6 +14,7 @@ SITEMAP_PATH = ROOT / "docs" / "sitemap.xml"
 SITE = "https://personal.caracore.com.br"
 SKIP_NAMES = {
     "README.html",
+    "2026_12_16_a_armadilha_do_placar.html",
     "2027_04_20_serie_engenharia_urgencia_chamada.html",
     "2027_04_26_serie_engenharia_urgencia_ep01.html",
     "2027_05_06_serie_engenharia_urgencia_ep02.html",
