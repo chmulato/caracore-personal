@@ -124,8 +124,8 @@ E no `<footer class="site-footer">`:
 * Séries anteriores podem conservar o rodapé antigo. Não reabrir esses HTML só para mover links.
 
 **Variantes de assinatura** (as duas formas coexistem no acervo; unificado em 15/12/2026):
-* **Padrão para artigos novos:** `author-signature` no formato acima — é o que os artigos mais recentes usam (10/12 «Depois do debate» e 17/12 «A armadilha do placar»).
-* **Cartão temático `post-footer`** com avatar `assets/img/foto_chri.jpg` e classe `author-avatar`, por série: assinatura técnica («Christian Mulato — Arquiteto de Software e Engenheiro de Sistemas»), assinatura crítica/geopolítica («Cidadão Global», ex.: «O Efeito Borboleta do Dinheiro») e assinatura de auditoria («Christian Mulato Autodidata», ex.: «Auditor de Sistemas»). Usando o cartão `post-footer`, não adicionar um segundo bloco `author-signature`.
+* **Padrão para artigos novos:** `author-signature` no formato acima — é o que os artigos mais recentes usam (10/12 «Depois do debate»). Exceção registrada em 17/12/2026 por decisão do dono: «A armadilha do placar» migrou para o cartão temático com assinatura **Cidadão Global**, e a linha `&copy;` passou ao `site-footer` como no artigo-espelho.
+* **Cartão temático `post-footer`** com avatar `assets/img/foto_chri.jpg` e classe `author-avatar`, por série: assinatura técnica («Christian Mulato — Arquiteto de Software e Engenheiro de Sistemas»), assinatura crítica/geopolítica («Cidadão Global», ex.: «O Efeito Borboleta do Dinheiro» e, desde 17/12/2026, «A armadilha do placar») e assinatura de auditoria («Christian Mulato Autodidata», ex.: «Auditor de Sistemas»). Usando o cartão `post-footer`, não adicionar um segundo bloco `author-signature`.
 
 ### Passo 5: Atualização dos Índices, Testes e Regeneração do Feed
 1. **`docs/index.html`:** Adicionar o card na respectiva seção mensal de `#arquivo`, respeitando a **ordem cronológica decrescente**. As seções de Destaques e Últimos Artigos são alimentadas dinamicamente pelo JavaScript a partir do acervo (filtrando apenas artigos com data menor ou igual a hoje).
